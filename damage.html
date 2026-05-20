@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Steg 2: Damage</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <a class="logo" href="index.html">RPG Combat Tutorial</a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Öppna meny">☰</button>
+
+    <nav class="nav-links" id="navLinks">
+      <div class="dropdown" id="tutorialDropdown">
+        <button class="dropdown-btn" id="dropdownBtn">Tutorials ▾</button>
+        <div class="dropdown-menu">
+          <a href="setup.html">0. Setup</a>
+          <a href="concepts.html">Kodbegrepp</a>
+          <a href="stats.html">1. Stats</a>
+          <a href="damage.html">2. Damage</a>
+          <a href="ui.html">3. UI-variabler</a>
+          <a href="update-ui.html">4. Update UI</a>
+          <a href="battle-log.html">5. Battle log</a>
+          <a href="game-over.html">6. Resultat</a>
+          <a href="turns.html">7. Turns</a>
+          <a href="demo.html">8. Slutdemo</a>
+          <a href="full-code.html">All kod</a>
+          <a href="playground.html">Testa själv</a>
+          <a href="common-errors.html">Vanliga fel</a>
+          <a href="challenges.html">Challenges</a>
+          <a href="project-summary.html">Sammanfattning</a>
+        </div>
+      </div>
+      <a href="demo.html">Combat demo</a>
+      <a href="playground.html">Testa själv</a>
+      <a href="contact.html">Kontakt</a>
+    </nav>
+  </header>
+
+  <main class="page-hero">
+    <h1>Steg 2: Räkna ut damage</h1>
+    <p>
+      Den här funktionen bestämmer hur mycket skada en attack gör. Samma funktion används för både player och enemy.
+    </p>
+  </main>
+
+  <section class="section content-layout">
+    <aside class="step-list">
+      <h2>Info</h2>
+      <ol>
+        <li>Attack kommer från den som slår.</li>
+        <li>Defense kommer från den som blir träffad.</li>
+        <li>Random bonus gör att slagen varierar lite.</li>
+        <li><code>Math.max(1, damage)</code> gör att skadan aldrig blir under 1.</li>
+      </ol>
+    </aside>
+
+    <article class="info-card">
+      <h3>Javascript Kod</h3>
+      <pre><code>function calculateDamage(attacker, defender) {
+  const randomBonus = Math.floor(Math.random() * 7);
+  const damage = attacker.attack - defender.defense + randomBonus;
+
+  return Math.max(1, damage);
+}</code></pre>
+
+      <h3>Exempel</h3>
+      <pre><code>const damage = calculateDamage(player, enemy);
+enemy.hp -= damage;</code></pre>
+    </article>
+  </section>
+
+  <section class="section">
+    <div class="challenge-box">
+      <h2>Challenge</h2>
+      <p>Lägg till critical hit: 20% chans att göra dubbel damage.</p>
+      <pre><code>const isCritical = Math.random() &lt; 0.2;</code></pre>
+    </div>
+  </section>
+
+  <div class="next-links">
+    <a class="btn btn-secondary" href="stats.html">← Föregående: Stats</a>
+    <a class="btn btn-primary" href="ui.html">Nästa steg: UI-variabler →</a>
+  </div>
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h2>RPG Combat Tutorial</h2>
+        <p>
+          En nybörjarvänlig tutorial för att bygga ett simpelt RPG combat system med HTML, CSS och JavaScript.
+        </p>
+      </div>
+
+      <div class="footer-column">
+        <h3>Tutorial</h3>
+        <a href="setup.html">Setup</a>
+        <a href="concepts.html">Kodbegrepp</a>
+        <a href="stats.html">Stats</a>
+        <a href="damage.html">Damage</a>
+        <a href="demo.html">Slutdemo</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>Projekt</h3>
+        <a href="full-code.html">All kod</a>
+        <a href="playground.html">Testa själv</a>
+        <a href="common-errors.html">Vanliga fel</a>
+        <a href="challenges.html">Challenges</a>
+        <a href="project-summary.html">Sammanfattning</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>Info</h3>
+        <a href="contact.html">Kontakt</a>
+        <a href="copyright.html">Copyright</a>
+        <a href="index.html">Startsidan</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 RPG Combat Tutorial. All rights reserved.</p>
+      <p>Skapat som ett utbildningsprojekt för att lära ut grundläggande webbutveckling och spel-logik.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

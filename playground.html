@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Testa koda själv</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <a class="logo" href="index.html">RPG Combat Tutorial</a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Öppna meny">☰</button>
+
+    <nav class="nav-links" id="navLinks">
+      <div class="dropdown" id="tutorialDropdown">
+        <button class="dropdown-btn" id="dropdownBtn">Tutorials ▾</button>
+        <div class="dropdown-menu">
+          <a href="setup.html">0. Setup</a>
+          <a href="concepts.html">Kodbegrepp</a>
+          <a href="stats.html">1. Stats</a>
+          <a href="damage.html">2. Damage</a>
+          <a href="ui.html">3. UI-variabler</a>
+          <a href="update-ui.html">4. Update UI</a>
+          <a href="battle-log.html">5. Battle log</a>
+          <a href="game-over.html">6. Resultat</a>
+          <a href="turns.html">7. Turns</a>
+          <a href="demo.html">8. Slutdemo</a>
+          <a href="full-code.html">All kod</a>
+          <a href="playground.html">Testa själv</a>
+          <a href="common-errors.html">Vanliga fel</a>
+          <a href="challenges.html">Challenges</a>
+          <a href="project-summary.html">Sammanfattning</a>
+        </div>
+      </div>
+      <a href="demo.html">Combat demo</a>
+      <a href="playground.html">Testa själv</a>
+      <a href="contact.html">Kontakt</a>
+    </nav>
+  </header>
+
+  <main class="page-hero">
+    <h1>Testa koda själv</h1>
+    <p>
+      Här får du samma UI som i slutdemon: HP-bars, knappar och battle log.
+      Skillnaden är att du själv ändrar JavaScript-koden och klickar på <strong>Kör kod</strong>.
+    </p>
+  </main>
+
+  <section class="section playground-game-layout">
+    <div class="code-editor-card">
+      <h2>Din JavaScript-kod</h2>
+      <p class="muted">
+        Koden får tillgång till färdiga HTML-element som <code>playerName</code>, <code>enemyHpBar</code>,
+        <code>attackBtn</code>, <code>healBtn</code>, <code>resetBtn</code> och <code>battleLog</code>.
+      </p>
+
+      <textarea id="codeInput" spellcheck="false">let player;
+let enemy;
+let gameOver;
+
+function createCharacters() {
+  player = {
+    name: "Hero",
+    hp: 100,
+    maxHp: 100,
+    attack: 22,
+    defense: 6,
+    potions: 3
+  };
+
+  enemy = {
+    name: "Goblin",
+    hp: 80,
+    maxHp: 80,
+    attack: 17,
+    defense: 3
+  };
+
+  gameOver = false;
+}
+
+function calculateDamage(attacker, defender) {
+  const randomBonus = Math.floor(Math.random() * 7);
+  const damage = attacker.attack - defender.defense + randomBonus;
+
+  return Math.max(1, damage);
+}
+
+function updateUI() {
+  playerName.textContent = `${player.name} | Potions: ${player.potions}`;
+  playerHpText.textContent = `${player.hp} / ${player.maxHp} HP`;
+  playerHpBar.style.width = `${(player.hp / player.maxHp) * 100}%`;
+
+  enemyName.textContent = enemy.name;
+  enemyHpText.textContent = `${enemy.hp} / ${enemy.maxHp} HP`;
+  enemyHpBar.style.width = `${(enemy.hp / enemy.maxHp) * 100}%`;
+
+  attackBtn.disabled = gameOver;
+  healBtn.disabled = gameOver || player.potions &lt;= 0;
+}
+
+function addLog(message) {
+  const p = document.createElement("p");
+  p.textContent = message;
+  battleLog.prepend(p);
+}
+
+function checkGameOver() {
+  if (enemy.hp &lt;= 0) {
+    enemy.hp = 0;
+    gameOver = true;
+    addLog("Du vann! Goblin är besegrad.");
+  }
+
+  if (player.hp &lt;= 0) {
+    player.hp = 0;
+    gameOver = true;
+    addLog("Du förlorade! Hero har 0 HP.");
+  }
+}
+
+function enemyTurn() {
+  if (gameOver) return;
+
+  const damage = calculateDamage(enemy, player);
+  player.hp -= damage;
+
+  addLog(`${enemy.name} attackerar och gör ${damage} damage.`);
+
+  checkGameOver();
+  updateUI();
+}
+
+function playerAttack() {
+  if (gameOver) return;
+
+  const damage = calculateDamage(player, enemy);
+  enemy.hp -= damage;
+
+  addLog(`${player.name} attackerar och gör ${damage} damage.`);
+
+  checkGameOver();
+  updateUI();
+
+  if (!gameOver) {
+    setTimeout(enemyTurn, 600);
+  }
+}
+
+function playerHeal() {
+  if (gameOver || player.potions &lt;= 0) return;
+
+  const healAmount = 28;
+  player.hp = Math.min(player.maxHp, player.hp + healAmount);
+  player.potions--;
+
+  addLog(`${player.name} använder en potion och healar ${healAmount} HP.`);
+
+  updateUI();
+  setTimeout(enemyTurn, 600);
+}
+
+function resetGame() {
+  createCharacters();
+  battleLog.innerHTML = "";
+  addLog("En Goblin dyker upp! Fighten börjar.");
+  updateUI();
+}
+
+attackBtn.addEventListener("click", playerAttack);
+healBtn.addEventListener("click", playerHeal);
+resetBtn.addEventListener("click", resetGame);
+
+resetGame();</textarea>
+
+      <div class="editor-actions">
+        <button class="btn btn-primary" id="runCodeBtn">Kör kod</button>
+        <button class="btn btn-secondary" id="resetCodeBtn">Återställ startkod</button>
+      </div>
+    </div>
+
+    <div class="playground-preview">
+      <h2>Test-spel</h2>
+      <p class="muted">När du kör koden ska knapparna och HP-bars fungera här.</p>
+
+      <div class="combat-panel">
+        <div class="fighter">
+          <div class="fighter-header">
+            <span id="playerName">Hero</span>
+            <span id="playerHpText">100 / 100 HP</span>
+          </div>
+          <div class="hp-bar"><div id="playerHpBar" class="hp-fill"></div></div>
+        </div>
+
+        <div class="fighter">
+          <div class="fighter-header">
+            <span id="enemyName">Goblin</span>
+            <span id="enemyHpText">80 / 80 HP</span>
+          </div>
+          <div class="hp-bar"><div id="enemyHpBar" class="hp-fill enemy-hp"></div></div>
+        </div>
+
+        <div class="actions">
+          <button class="action-btn" id="attackBtn">Attack</button>
+          <button class="action-btn" id="healBtn">Heal</button>
+          <button class="action-btn" id="resetBtn">Reset</button>
+        </div>
+
+        <div class="battle-log" id="battleLog">Klicka på “Kör kod” först.</div>
+      </div>
+
+      <div class="code-output" id="codeOutput">Felmeddelanden från din kod visas här.</div>
+
+      <div class="mini-challenge">
+        <h3>Mini challenge</h3>
+        <p>Ändra <code>player.attack</code> till 35, klicka <strong>Kör kod</strong>, och testa Attack.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="next-links">
+    <a class="btn btn-secondary" href="full-code.html">← Se all kod</a>
+    <a class="btn btn-primary" href="common-errors.html">Vanliga fel →</a>
+  </div>
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h2>RPG Combat Tutorial</h2>
+        <p>
+          En nybörjarvänlig tutorial för att bygga ett simpelt RPG combat system med HTML, CSS och JavaScript.
+        </p>
+      </div>
+
+      <div class="footer-column">
+        <h3>Tutorial</h3>
+        <a href="setup.html">Setup</a>
+        <a href="concepts.html">Kodbegrepp</a>
+        <a href="stats.html">Stats</a>
+        <a href="damage.html">Damage</a>
+        <a href="demo.html">Slutdemo</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>Projekt</h3>
+        <a href="full-code.html">All kod</a>
+        <a href="playground.html">Testa själv</a>
+        <a href="common-errors.html">Vanliga fel</a>
+        <a href="challenges.html">Challenges</a>
+        <a href="project-summary.html">Sammanfattning</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>Info</h3>
+        <a href="contact.html">Kontakt</a>
+        <a href="copyright.html">Copyright</a>
+        <a href="index.html">Startsidan</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 RPG Combat Tutorial. All rights reserved.</p>
+      <p>Skapat som ett utbildningsprojekt för att lära ut grundläggande webbutveckling och spel-logik.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

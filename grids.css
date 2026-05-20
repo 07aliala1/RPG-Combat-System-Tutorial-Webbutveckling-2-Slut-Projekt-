@@ -1,0 +1,148 @@
+.tutorial-grid,
+.concept-grid,
+.checkpoint-grid,
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.challenge-grid,
+.error-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.tutorial-card,
+.concept-card,
+.checkpoint-card,
+.summary-card,
+.challenge-card,
+.error-card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 20px;
+  padding: 22px;
+  color: white;
+}
+
+.tutorial-card {
+  text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.tutorial-card:hover {
+  transform: translateY(-4px);
+  border-color: #38bdf8;
+}
+
+.tutorial-card span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #38bdf8;
+  color: #020617;
+  font-weight: bold;
+  margin-bottom: 14px;
+}
+
+.tutorial-card h3,
+.challenge-card h2,
+.error-card h2,
+.concept-card h2,
+.checkpoint-card h2,
+.summary-card h2 {
+  margin-bottom: 10px;
+}
+
+.concept-card h2,
+.checkpoint-card h2,
+.summary-card h2 {
+  color: #38bdf8;
+}
+
+.tutorial-card p,
+.challenge-card p,
+.error-card p,
+.concept-card p,
+.checkpoint-card p,
+.summary-card p {
+  color: #cbd5e1;
+}
+
+.content-layout {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.term {
+  display: inline-block;
+  background: #38bdf8;
+  color: #020617;
+  font-weight: bold;
+  padding: 5px 10px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.difficulty {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: #020617;
+  margin-bottom: 12px;
+}
+
+.easy {
+  background: #22c55e;
+}
+
+.medium {
+  background: #facc15;
+}
+
+.hard {
+  background: #fb7185;
+}
+
+
+/* Prevent cards and code blocks from making the page wider than the screen */
+.tutorial-grid,
+.concept-grid,
+.checkpoint-grid,
+.summary-grid,
+.challenge-grid,
+.error-grid,
+.content-layout {
+  width: 100%;
+  max-width: 100%;
+}
+
+.tutorial-card,
+.concept-card,
+.checkpoint-card,
+.summary-card,
+.challenge-card,
+.error-card,
+.step-list,
+.info-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.concept-card pre,
+.error-card pre,
+.challenge-card pre,
+.summary-card pre,
+.info-card pre {
+  max-width: 100%;
+  overflow-x: auto;
+}

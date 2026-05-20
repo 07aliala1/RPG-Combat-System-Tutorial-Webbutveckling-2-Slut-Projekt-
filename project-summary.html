@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projekt-sammanfattning</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <a class="logo" href="index.html">RPG Combat Tutorial</a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Öppna meny">☰</button>
+
+    <nav class="nav-links" id="navLinks">
+      <div class="dropdown" id="tutorialDropdown">
+        <button class="dropdown-btn" id="dropdownBtn">Tutorials ▾</button>
+        <div class="dropdown-menu">
+          <a href="setup.html">0. Setup</a>
+          <a href="concepts.html">Kodbegrepp</a>
+          <a href="stats.html">1. Stats</a>
+          <a href="damage.html">2. Damage</a>
+          <a href="ui.html">3. UI-variabler</a>
+          <a href="update-ui.html">4. Update UI</a>
+          <a href="battle-log.html">5. Battle log</a>
+          <a href="game-over.html">6. Resultat</a>
+          <a href="turns.html">7. Turns</a>
+          <a href="demo.html">8. Slutdemo</a>
+          <a href="full-code.html">All kod</a>
+          <a href="playground.html">Testa själv</a>
+          <a href="common-errors.html">Vanliga fel</a>
+          <a href="challenges.html">Challenges</a>
+          <a href="project-summary.html">Sammanfattning</a>
+        </div>
+      </div>
+      <a href="demo.html">Combat demo</a>
+      <a href="playground.html">Testa själv</a>
+      <a href="contact.html">Kontakt</a>
+    </nav>
+  </header>
+
+  <main class="page-hero">
+    <h1>Projekt-sammanfattning</h1>
+    <p>
+      Den här sidan sammanfattar hela RPG combat-systemet och kan användas för presentation,
+      inlämning eller repetition.
+    </p>
+  </main>
+
+  <section class="section summary-grid">
+    <article class="summary-card">
+      <h2>Syfte</h2>
+      <p>
+        Projektet lär ut hur man bygger ett simpelt turbaserat RPG combat-system med HTML, CSS och JavaScript.
+      </p>
+    </article>
+
+    <article class="summary-card">
+      <h2>Tekniker</h2>
+      <p>
+        HTML används för struktur, CSS för design och JavaScript för spellogik.
+      </p>
+    </article>
+
+    <article class="summary-card">
+      <h2>Spelmekanik</h2>
+      <p>
+        Player kan attackera och heala. Enemy attackerar tillbaka. Fighten slutar när någon får 0 HP.
+      </p>
+    </article>
+
+    <article class="summary-card">
+      <h2>Viktigaste funktioner</h2>
+      <p>
+        <code>createCharacters()</code>, <code>calculateDamage()</code>, <code>updateUI()</code>,
+        <code>addLog()</code>, <code>checkGameOver()</code>, <code>playerAttack()</code> och <code>enemyTurn()</code>.
+      </p>
+    </article>
+
+    <article class="summary-card">
+      <h2>Vad användaren lär sig</h2>
+      <p>
+        Variabler, objekt, funktioner, if-satser, DOM-manipulation, event listeners och basic game logic.
+      </p>
+    </article>
+
+    <article class="summary-card">
+      <h2>Bygg vidare</h2>
+      <p>
+        Projektet kan utvecklas med XP, levels, mana, flera fiender, boss fight, inventory och quests.
+      </p>
+    </article>
+  </section>
+
+  <section class="section">
+    <div class="challenge-box">
+      <h2>Färdig checklista</h2>
+      <ul>
+        <li>Startsida med tydlig tutorialstruktur.</li>
+        <li>Setup från noll.</li>
+        <li>Begreppssida för nybörjare.</li>
+        <li>Steg-för-steg-sidor för all kod.</li>
+        <li>Fungerande combat-demo.</li>
+        <li>All kod samlad på en sida.</li>
+        <li>Playground där användaren kan testa koden.</li>
+        <li>Vanliga fel och lösningar.</li>
+        <li>Challenges för vidareutveckling.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="next-links">
+    <a class="btn btn-secondary" href="challenges.html">← Challenges</a>
+    <a class="btn btn-primary" href="index.html">Till startsidan →</a>
+  </div>
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h2>RPG Combat Tutorial</h2>
+        <p>
+          En nybörjarvänlig tutorial för att bygga ett simpelt RPG combat system med HTML, CSS och JavaScript.
+        </p>
+      </div>
+
+      <div class="footer-column">
+        <h3>Tutorial</h3>
+        <a href="setup.html">Setup</a>
+        <a href="concepts.html">Kodbegrepp</a>
+        <a href="stats.html">Stats</a>
+        <a href="damage.html">Damage</a>
+        <a href="demo.html">Slutdemo</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>Projekt</h3>
+        <a href="full-code.html">All kod</a>
+        <a href="playground.html">Testa själv</a>
+        <a href="common-errors.html">Vanliga fel</a>
+        <a href="challenges.html">Challenges</a>
+        <a href="project-summary.html">Sammanfattning</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>Info</h3>
+        <a href="contact.html">Kontakt</a>
+        <a href="copyright.html">Copyright</a>
+        <a href="index.html">Startsidan</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 RPG Combat Tutorial. All rights reserved.</p>
+      <p>Skapat som ett utbildningsprojekt för att lära ut grundläggande webbutveckling och spel-logik.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

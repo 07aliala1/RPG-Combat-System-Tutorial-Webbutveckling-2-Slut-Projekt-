@@ -1,0 +1,961 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #0f172a;
+  color: white;
+  line-height: 1.6;
+}
+
+.navbar {
+  width: 100%;
+  background: #020617;
+  padding: 18px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid #1e293b;
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #38bdf8;
+  text-decoration: none;
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.nav-links a,
+.dropdown-btn {
+  color: white;
+  text-decoration: none;
+  background: none;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.nav-links a:hover,
+.dropdown-btn:hover {
+  color: #38bdf8;
+}
+
+.dropdown {
+  position: relative;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 235px;
+  background: #1e293b;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+.dropdown-menu::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 0;
+  width: 100%;
+  height: 10px;
+}
+
+.dropdown-menu a {
+  display: block;
+  padding: 13px 16px;
+  color: white;
+  white-space: nowrap;
+}
+
+.dropdown-menu a:hover {
+  background: #334155;
+}
+
+@media (min-width: 769px) {
+  .dropdown:hover .dropdown-menu {
+    display: block;
+  }
+}
+
+.hero {
+  padding: 90px 8%;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 40px;
+  align-items: center;
+  background: radial-gradient(circle at top right, #1e40af 0, transparent 35%), linear-gradient(135deg, #0f172a, #111827);
+}
+
+.hero h1 {
+  font-size: clamp(2.3rem, 6vw, 4.6rem);
+  line-height: 1.05;
+  margin-bottom: 20px;
+}
+
+.hero p,
+.page-hero p,
+.section-intro {
+  color: #cbd5e1;
+  font-size: 1.1rem;
+  max-width: 860px;
+}
+
+.hero p {
+  margin-bottom: 28px;
+}
+
+.hero-actions,
+.editor-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-block;
+  text-decoration: none;
+  padding: 13px 20px;
+  border-radius: 12px;
+  font-weight: bold;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+.btn-primary {
+  background: #38bdf8;
+  color: #020617;
+}
+
+.btn-secondary {
+  border: 2px solid #38bdf8;
+  color: #38bdf8;
+  background: transparent;
+}
+
+.preview-card,
+.info-card,
+.combat-panel,
+.explanation-panel,
+.code-editor-card,
+.output-card,
+.playground-preview {
+  background: rgba(30, 41, 59, 0.95);
+  border: 1px solid #334155;
+  border-radius: 22px;
+  padding: 24px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+}
+
+.preview-card h2,
+.info-card h3,
+.explanation-panel h3,
+.code-editor-card h2,
+.output-card h2,
+.playground-preview h2 {
+  color: #38bdf8;
+  margin-bottom: 12px;
+}
+
+.section,
+.page-hero {
+  padding: 70px 8%;
+}
+
+.page-hero {
+  background: linear-gradient(135deg, #0f172a, #111827);
+  border-bottom: 1px solid #1e293b;
+}
+
+.page-hero h1,
+.section-title {
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  margin-bottom: 18px;
+}
+
+.tutorial-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.tutorial-card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 18px;
+  padding: 22px;
+  text-decoration: none;
+  color: white;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.tutorial-card:hover {
+  transform: translateY(-4px);
+  border-color: #38bdf8;
+}
+
+.tutorial-card span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #38bdf8;
+  color: #020617;
+  font-weight: bold;
+  margin-bottom: 14px;
+}
+
+.tutorial-card h3 {
+  margin-bottom: 10px;
+}
+
+.tutorial-card p,
+.info-card p,
+.challenge-card p,
+.muted {
+  color: #cbd5e1;
+}
+
+.content-layout {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.step-list {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 18px;
+  padding: 24px;
+}
+
+.step-list ol,
+.step-list ul,
+.info-card ul,
+.challenge-box ul,
+.explanation-panel ul {
+  padding-left: 22px;
+  color: #cbd5e1;
+}
+
+.step-list li,
+.info-card li,
+.challenge-box li,
+.explanation-panel li {
+  margin-bottom: 10px;
+}
+
+pre {
+  background: #020617;
+  color: #e2e8f0;
+  padding: 18px;
+  border-radius: 14px;
+  overflow-x: auto;
+  margin-top: 15px;
+  margin-bottom: 15px;
+  font-size: 0.92rem;
+  border: 1px solid #1e293b;
+}
+
+code {
+  font-family: Consolas, monospace;
+}
+
+.demo-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  align-items: start;
+}
+
+.fighter {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.fighter-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+.hp-bar {
+  height: 14px;
+  background: #334155;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.hp-fill {
+  height: 100%;
+  width: 100%;
+  background: #22c55e;
+  transition: width 0.3s ease;
+}
+
+.hp-fill.enemy-hp {
+  background: #ef4444;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.action-btn {
+  border: none;
+  border-radius: 12px;
+  padding: 13px;
+  cursor: pointer;
+  font-weight: bold;
+  background: #38bdf8;
+  color: #020617;
+}
+
+.action-btn:nth-child(2) {
+  background: #facc15;
+}
+
+.action-btn:nth-child(3) {
+  background: #94a3b8;
+}
+
+.action-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.battle-log {
+  margin-top: 18px;
+  background: #020617;
+  border-radius: 14px;
+  padding: 16px;
+  min-height: 160px;
+  max-height: 240px;
+  overflow-y: auto;
+  color: #cbd5e1;
+  font-size: 0.95rem;
+  border: 1px solid #1e293b;
+}
+
+.battle-log p {
+  margin-bottom: 8px;
+}
+
+.challenge-box {
+  background: #1e293b;
+  border: 1px solid #38bdf8;
+  border-radius: 20px;
+  padding: 24px;
+}
+
+.challenge-box h2 {
+  color: #38bdf8;
+  margin-bottom: 10px;
+}
+
+.playground-game-layout {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 24px;
+  align-items: start;
+}
+
+#codeInput {
+  width: 100%;
+  min-height: 720px;
+  resize: vertical;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  background: #020617;
+  color: #e2e8f0;
+  padding: 18px;
+  font-family: Consolas, monospace;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.code-output {
+  margin-top: 18px;
+  min-height: 90px;
+  background: #020617;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  padding: 18px;
+  color: #cbd5e1;
+  white-space: pre-wrap;
+  font-family: Consolas, monospace;
+}
+
+.mini-challenge {
+  margin-top: 20px;
+  padding: 18px;
+  border-radius: 16px;
+  background: #0f172a;
+  border: 1px solid #334155;
+}
+
+.mini-challenge h3 {
+  color: #38bdf8;
+  margin-bottom: 8px;
+}
+
+.challenge-grid,
+.error-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.challenge-card,
+.error-card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 20px;
+  padding: 22px;
+}
+
+.challenge-card h2,
+.error-card h2 {
+  margin-bottom: 10px;
+}
+
+.difficulty {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: #020617;
+  margin-bottom: 12px;
+}
+
+.easy {
+  background: #22c55e;
+}
+
+.medium {
+  background: #facc15;
+}
+
+.hard {
+  background: #fb7185;
+}
+
+.file-structure {
+  background: #020617;
+  border: 1px solid #334155;
+  border-radius: 14px;
+  padding: 18px;
+  color: #e2e8f0;
+  font-family: Consolas, monospace;
+}
+
+.next-links {
+  padding: 40px 8% 70px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.footer {
+  padding: 30px 8%;
+  text-align: center;
+  color: #94a3b8;
+  border-top: 1px solid #1e293b;
+}
+
+@media (max-width: 1200px) {
+  .tutorial-grid,
+  .challenge-grid,
+  .error-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 950px) {
+  .hero,
+  .demo-wrapper,
+  .content-layout,
+  .playground-game-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .tutorial-grid,
+  .challenge-grid,
+  .error-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    padding: 22px 8%;
+    background: #020617;
+    border-bottom: 1px solid #1e293b;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .dropdown {
+    width: 100%;
+  }
+
+  .dropdown-btn {
+    width: 100%;
+    text-align: left;
+  }
+
+  .dropdown-menu {
+    position: static;
+    display: none;
+    margin-top: 10px;
+    width: 100%;
+    box-shadow: none;
+  }
+
+  .dropdown.active .dropdown-menu {
+    display: block;
+  }
+
+  .actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .tutorial-grid,
+  .challenge-grid,
+  .error-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+.concept-grid,
+.checkpoint-grid,
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.concept-card,
+.checkpoint-card,
+.summary-card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 20px;
+  padding: 22px;
+}
+
+.concept-card h2,
+.checkpoint-card h2,
+.summary-card h2 {
+  color: #38bdf8;
+  margin-bottom: 10px;
+}
+
+.concept-card p,
+.checkpoint-card p,
+.summary-card p {
+  color: #cbd5e1;
+}
+
+.term {
+  display: inline-block;
+  background: #38bdf8;
+  color: #020617;
+  font-weight: bold;
+  padding: 5px 10px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.note-box {
+  background: #0f172a;
+  border-left: 4px solid #38bdf8;
+  border-radius: 12px;
+  padding: 18px;
+  color: #cbd5e1;
+  margin-top: 18px;
+}
+
+.warning-box {
+  background: #1e1b4b;
+  border-left: 4px solid #facc15;
+  border-radius: 12px;
+  padding: 18px;
+  color: #e2e8f0;
+  margin-top: 18px;
+}
+
+.copy-label {
+  display: inline-block;
+  margin-top: 10px;
+  margin-bottom: -6px;
+  color: #38bdf8;
+  font-weight: bold;
+}
+
+@media (max-width: 950px) {
+  .concept-grid,
+  .checkpoint-grid,
+  .summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .concept-grid,
+  .checkpoint-grid,
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* FINAL MOBILE RESPONSIVE POLISH */
+
+img,
+video,
+iframe {
+  max-width: 100%;
+}
+
+pre,
+code,
+textarea {
+  max-width: 100%;
+}
+
+pre {
+  -webkit-overflow-scrolling: touch;
+}
+
+.navbar {
+  min-height: 70px;
+}
+
+.dropdown-menu {
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+@media (max-width: 1100px) {
+  .nav-links {
+    gap: 16px;
+  }
+
+  .nav-links a,
+  .dropdown-btn {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 950px) {
+  .hero {
+    padding: 70px 6%;
+  }
+
+  .section,
+  .page-hero {
+    padding: 55px 6%;
+  }
+
+  .next-links {
+    padding: 35px 6% 60px;
+  }
+
+  .preview-card,
+  .info-card,
+  .combat-panel,
+  .explanation-panel,
+  .code-editor-card,
+  .output-card,
+  .playground-preview,
+  .challenge-box,
+  .step-list,
+  .concept-card,
+  .checkpoint-card,
+  .summary-card,
+  .challenge-card,
+  .error-card {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    font-size: 15px;
+  }
+
+  .navbar {
+    padding: 15px 5%;
+  }
+
+  .logo {
+    font-size: 1.1rem;
+    max-width: 75%;
+  }
+
+  .nav-links {
+    top: 70px;
+    max-height: calc(100vh - 70px);
+    overflow-y: auto;
+    padding: 20px 5%;
+    gap: 14px;
+  }
+
+  .dropdown-menu {
+    max-height: none;
+    border-radius: 10px;
+  }
+
+  .dropdown-menu a {
+    white-space: normal;
+    padding: 12px 14px;
+  }
+
+  .hero {
+    padding: 55px 5%;
+    gap: 24px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 11vw, 3.2rem);
+  }
+
+  .hero p,
+  .page-hero p,
+  .section-intro {
+    font-size: 1rem;
+  }
+
+  .hero-actions,
+  .editor-actions,
+  .next-links {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .section,
+  .page-hero {
+    padding: 45px 5%;
+  }
+
+  .page-hero h1,
+  .section-title {
+    font-size: clamp(1.8rem, 9vw, 2.6rem);
+  }
+
+  .tutorial-card,
+  .concept-card,
+  .challenge-card,
+  .error-card,
+  .summary-card,
+  .checkpoint-card {
+    padding: 18px;
+  }
+
+  .content-layout,
+  .demo-wrapper,
+  .playground-game-layout {
+    gap: 18px;
+  }
+
+  .fighter-header {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .actions {
+    gap: 10px;
+  }
+
+  .action-btn {
+    width: 100%;
+    padding: 14px;
+  }
+
+  .battle-log {
+    min-height: 140px;
+    max-height: 210px;
+  }
+
+  pre {
+    padding: 14px;
+    font-size: 0.82rem;
+    border-radius: 12px;
+  }
+
+  code {
+    font-size: 0.9em;
+  }
+
+  #codeInput {
+    min-height: 520px;
+    font-size: 0.82rem;
+    padding: 14px;
+  }
+
+  .code-output {
+    font-size: 0.85rem;
+    padding: 14px;
+  }
+
+  .file-structure {
+    font-size: 0.85rem;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    padding: 14px 4%;
+  }
+
+  .logo {
+    font-size: 1rem;
+  }
+
+  .menu-toggle {
+    font-size: 1.6rem;
+  }
+
+  .nav-links {
+    padding: 18px 4%;
+  }
+
+  .hero,
+  .section,
+  .page-hero {
+    padding-left: 4%;
+    padding-right: 4%;
+  }
+
+  .hero {
+    padding-top: 42px;
+    padding-bottom: 42px;
+  }
+
+  .preview-card,
+  .info-card,
+  .combat-panel,
+  .explanation-panel,
+  .code-editor-card,
+  .output-card,
+  .playground-preview,
+  .challenge-box,
+  .step-list,
+  .concept-card,
+  .checkpoint-card,
+  .summary-card,
+  .challenge-card,
+  .error-card {
+    border-radius: 16px;
+    padding: 16px;
+  }
+
+  .fighter {
+    padding: 14px;
+  }
+
+  .tutorial-card span {
+    width: 30px;
+    height: 30px;
+  }
+
+  pre {
+    font-size: 0.76rem;
+  }
+
+  #codeInput {
+    min-height: 460px;
+    font-size: 0.76rem;
+  }
+
+  .next-links {
+    padding-left: 4%;
+    padding-right: 4%;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero h1 {
+    font-size: 1.9rem;
+  }
+
+  .page-hero h1,
+  .section-title {
+    font-size: 1.7rem;
+  }
+
+  pre,
+  #codeInput {
+    font-size: 0.72rem;
+  }
+}

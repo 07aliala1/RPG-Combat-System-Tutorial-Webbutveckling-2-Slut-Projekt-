@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kodbegrepp</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <a class="logo" href="index.html">RPG Combat Tutorial</a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Öppna meny">☰</button>
+
+    <nav class="nav-links" id="navLinks">
+      <div class="dropdown" id="tutorialDropdown">
+        <button class="dropdown-btn" id="dropdownBtn">Tutorials ▾</button>
+        <div class="dropdown-menu">
+          <a href="setup.html">0. Setup</a>
+          <a href="concepts.html">Kodbegrepp</a>
+          <a href="stats.html">1. Stats</a>
+          <a href="damage.html">2. Damage</a>
+          <a href="ui.html">3. UI-variabler</a>
+          <a href="update-ui.html">4. Update UI</a>
+          <a href="battle-log.html">5. Battle log</a>
+          <a href="game-over.html">6. Resultat</a>
+          <a href="turns.html">7. Turns</a>
+          <a href="demo.html">8. Slutdemo</a>
+          <a href="full-code.html">All kod</a>
+          <a href="playground.html">Testa själv</a>
+          <a href="common-errors.html">Vanliga fel</a>
+          <a href="challenges.html">Challenges</a>
+          <a href="project-summary.html">Sammanfattning</a>
+        </div>
+      </div>
+      <a href="demo.html">Combat demo</a>
+      <a href="playground.html">Testa själv</a>
+      <a href="contact.html">Kontakt</a>
+    </nav>
+  </header>
+
+  <main class="page-hero">
+    <h1>Kodbegrepp för nybörjare</h1>
+    <p>
+      Den här sidan förklarar de viktigaste JavaScript-begreppen som används i RPG combat-systemet.
+      Läs den här om du ser kod som känns förvirrande.
+    </p>
+  </main>
+
+  <section class="section concept-grid">
+    <article class="concept-card">
+      <span class="term">let</span>
+      <h2>Variabel som kan ändras</h2>
+      <p><code>let</code> skapar en variabel. En variabel är som en låda där vi sparar information.</p>
+      <pre><code>let player;</code></pre>
+      <p>Här skapar vi en tom låda som senare ska innehålla player.</p>
+    </article>
+
+    <article class="concept-card">
+      <span class="term">const</span>
+      <h2>Variabel som inte byts ut</h2>
+      <p><code>const</code> används när själva variabeln inte ska pekas om till något annat.</p>
+      <pre><code>const damage = 20;</code></pre>
+      <p>I vårt spel använder vi ofta <code>const</code> för värden som bara behövs en gång.</p>
+    </article>
+
+    <article class="concept-card">
+      <span class="term">object</span>
+      <h2>Samlar flera värden</h2>
+      <p>Ett objekt kan hålla flera egenskaper på ett ställe.</p>
+      <pre><code>player = {
+  name: "Hero",
+  hp: 100,
+  attack: 22
+};</code></pre>
+      <p><code>name</code>, <code>hp</code> och <code>attack</code> är properties.</p>
+    </article>
+
+    <article class="concept-card">
+      <span class="term">property</span>
+      <h2>Värde inuti objekt</h2>
+      <p>En property är ett värde som ligger inuti ett objekt.</p>
+      <pre><code>player.hp
+enemy.attack</code></pre>
+      <p><code>player.hp</code> betyder spelarens HP.</p>
+    </article>
+
+    <article class="concept-card">
+      <span class="term">function</span>
+      <h2>Kodblock som kan köras igen</h2>
+      <p>En funktion är kod som vi kan återanvända flera gånger.</p>
+      <pre><code>function updateUI() {
+  // kod här
+}</code></pre>
+      <p>Vi kör funktionen genom att skriva <code>updateUI();</code>.</p>
+    </article>
+
+    <article class="concept-card">
+      <span class="term">parameter</span>
+      <h2>Värde som skickas in</h2>
+      <p>Parametrar gör att en funktion kan ta emot information.</p>
+      <pre><code>function calculateDamage(attacker, defender) {
+  // attacker och defender är parametrar
+}</code></pre>
+      <p>Därför kan samma damage-funktion användas av både player och enemy.</p>
+    </article>
+
+    <article class="concept-card">
+      <span class="term">return</span>
+      <h2>Skickar tillbaka ett värde</h2>
+      <p><code>return</code> betyder att funktionen ger tillbaka ett resultat.</p>
+      <pre><code>return Math.max(1, damage);</code></pre>
+      <p>I vårt spel skickar <code>calculateDamage()</code> tillbaka hur mycket damage attacken gör.</p>
+    </article>
+
+    <article class="concept-card">
+      <span class="term">if</span>
+      <h2>Kollar om något är sant</h2>
+      <p><code>if</code> används när något bara ska hända om ett villkor är sant.</p>
+      <pre><code>if (enemy.hp <= 0) {
+  gameOver = true;
+}</code></pre>
+      <p>Här avslutas fighten om enemy har 0 HP eller mindre.</p>
+    </article>
+
+    <article class="concept-card">
+      <span class="term">boolean</span>
+      <h2>true eller false</h2>
+      <p>En boolean är ett värde som antingen är <code>true</code> eller <code>false</code>.</p>
+      <pre><code>gameOver = false;
+gameOver = true;</code></pre>
+      <p>Vi använder det för att veta om fighten är slut.</p>
+    </article>
+
+    <article class="concept-card">
+      <span class="term">Math.random()</span>
+      <h2>Slump</h2>
+      <p>Ger ett slumpvärde mellan 0 och nästan 1.</p>
+      <pre><code>Math.random()</code></pre>
+      <p>Vi använder det för att damage ska variera lite.</p>
+    </article>
+
+    <article class="concept-card">
+      <span class="term">Math.floor()</span>
+      <h2>Avrundar nedåt</h2>
+      <p>Gör om ett decimaltal till ett heltal genom att avrunda nedåt.</p>
+      <pre><code>Math.floor(3.9) // blir 3</code></pre>
+      <p>Det gör random bonus till ett heltal.</p>
+    </article>
+
+    <article class="concept-card">
+      <span class="term">Math.max()</span>
+      <h2>Väljer största värdet</h2>
+      <p>Returnerar det största värdet.</p>
+      <pre><code>Math.max(1, damage)</code></pre>
+      <p>Det gör att damage aldrig blir mindre än 1.</p>
+    </article>
+
+    <article class="concept-card">
+      <span class="term">getElementById</span>
+      <h2>Hämtar HTML-element</h2>
+      <p>JavaScript använder detta för att hitta ett element i HTML.</p>
+      <pre><code>const attackBtn = document.getElementById("attackBtn");</code></pre>
+      <p>HTML-elementet måste ha exakt samma <code>id</code>.</p>
+    </article>
+
+    <article class="concept-card">
+      <span class="term">textContent</span>
+      <h2>Ändrar text</h2>
+      <p>Används för att ändra texten som visas på sidan.</p>
+      <pre><code>playerHpText.textContent = "80 / 100 HP";</code></pre>
+      <p>I spelet uppdateras HP-texten med detta.</p>
+    </article>
+
+    <article class="concept-card">
+      <span class="term">style.width</span>
+      <h2>Ändrar bredd</h2>
+      <p>Används för att ändra HP-barens bredd.</p>
+      <pre><code>playerHpBar.style.width = "50%";</code></pre>
+      <p>När HP går ner blir baren kortare.</p>
+    </article>
+
+    <article class="concept-card">
+      <span class="term">addEventListener</span>
+      <h2>Lyssnar på klick</h2>
+      <p>Gör att en funktion körs när användaren klickar på en knapp.</p>
+      <pre><code>attackBtn.addEventListener("click", playerAttack);</code></pre>
+      <p>När Attack klickas körs <code>playerAttack()</code>.</p>
+    </article>
+
+    <article class="concept-card">
+      <span class="term">setTimeout</span>
+      <h2>Väntar innan kod körs</h2>
+      <p>Kör en funktion efter en viss tid.</p>
+      <pre><code>setTimeout(enemyTurn, 600);</code></pre>
+      <p>Enemy attackerar 600 millisekunder efter player.</p>
+    </article>
+
+    <article class="concept-card">
+      <span class="term">template literal</span>
+      <h2>Text med variabler</h2>
+      <p>Backticks gör det enkelt att stoppa in variabler i text.</p>
+      <pre><code>`${player.name} attackerar!`</code></pre>
+      <p><code>${...}</code> byts ut mot värdet inuti.</p>
+    </article>
+  </section>
+
+  <section class="section">
+    <div class="note-box">
+      <h2>Tips</h2>
+      <p>
+        Du behöver inte kunna alla begrepp perfekt direkt. Målet är att känna igen dem när du ser dem i tutorialen.
+        Gå tillbaka till den här sidan när du fastnar.
+      </p>
+    </div>
+  </section>
+
+  <div class="next-links">
+    <a class="btn btn-secondary" href="setup.html">← Setup</a>
+    <a class="btn btn-primary" href="stats.html">Börja med stats →</a>
+  </div>
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h2>RPG Combat Tutorial</h2>
+        <p>
+          En nybörjarvänlig tutorial för att bygga ett simpelt RPG combat system med HTML, CSS och JavaScript.
+        </p>
+      </div>
+
+      <div class="footer-column">
+        <h3>Tutorial</h3>
+        <a href="setup.html">Setup</a>
+        <a href="concepts.html">Kodbegrepp</a>
+        <a href="stats.html">Stats</a>
+        <a href="damage.html">Damage</a>
+        <a href="demo.html">Slutdemo</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>Projekt</h3>
+        <a href="full-code.html">All kod</a>
+        <a href="playground.html">Testa själv</a>
+        <a href="common-errors.html">Vanliga fel</a>
+        <a href="challenges.html">Challenges</a>
+        <a href="project-summary.html">Sammanfattning</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>Info</h3>
+        <a href="contact.html">Kontakt</a>
+        <a href="copyright.html">Copyright</a>
+        <a href="index.html">Startsidan</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 RPG Combat Tutorial. All rights reserved.</p>
+      <p>Skapat som ett utbildningsprojekt för att lära ut grundläggande webbutveckling och spel-logik.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

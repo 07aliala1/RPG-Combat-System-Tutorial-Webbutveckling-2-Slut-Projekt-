@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All kod</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <a class="logo" href="index.html">RPG Combat Tutorial</a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Öppna meny">☰</button>
+
+    <nav class="nav-links" id="navLinks">
+      <div class="dropdown" id="tutorialDropdown">
+        <button class="dropdown-btn" id="dropdownBtn">Tutorials ▾</button>
+        <div class="dropdown-menu">
+          <a href="setup.html">0. Setup</a>
+          <a href="concepts.html">Kodbegrepp</a>
+          <a href="stats.html">1. Stats</a>
+          <a href="damage.html">2. Damage</a>
+          <a href="ui.html">3. UI-variabler</a>
+          <a href="update-ui.html">4. Update UI</a>
+          <a href="battle-log.html">5. Battle log</a>
+          <a href="game-over.html">6. Resultat</a>
+          <a href="turns.html">7. Turns</a>
+          <a href="demo.html">8. Slutdemo</a>
+          <a href="full-code.html">All kod</a>
+          <a href="playground.html">Testa själv</a>
+          <a href="common-errors.html">Vanliga fel</a>
+          <a href="challenges.html">Challenges</a>
+          <a href="project-summary.html">Sammanfattning</a>
+        </div>
+      </div>
+      <a href="demo.html">Combat demo</a>
+      <a href="playground.html">Testa själv</a>
+      <a href="contact.html">Kontakt</a>
+    </nav>
+  </header>
+
+  <main class="page-hero">
+    <h1>All kod för att replicera spelet</h1>
+    <p>
+      Här finns all viktig kod som används för combat-systemet. Använd den här sidan som facit när du vill bygga allt själv.
+    </p>
+  </main>
+
+  <section class="section">
+    <div class="info-card">
+      <h3>HTML för combat-rutan</h3>
+      <pre><code>&lt;section class="combat-panel"&gt;
+  &lt;div class="fighter"&gt;
+    &lt;div class="fighter-header"&gt;
+      &lt;span id="playerName"&gt;Hero&lt;/span&gt;
+      &lt;span id="playerHpText"&gt;100 / 100 HP&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class="hp-bar"&gt;
+      &lt;div id="playerHpBar" class="hp-fill"&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class="fighter"&gt;
+    &lt;div class="fighter-header"&gt;
+      &lt;span id="enemyName"&gt;Goblin&lt;/span&gt;
+      &lt;span id="enemyHpText"&gt;80 / 80 HP&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class="hp-bar"&gt;
+      &lt;div id="enemyHpBar" class="hp-fill enemy-hp"&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class="actions"&gt;
+    &lt;button class="action-btn" id="attackBtn"&gt;Attack&lt;/button&gt;
+    &lt;button class="action-btn" id="healBtn"&gt;Heal&lt;/button&gt;
+    &lt;button class="action-btn" id="resetBtn"&gt;Reset&lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;div class="battle-log" id="battleLog"&gt;&lt;/div&gt;
+&lt;/section&gt;</code></pre>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="info-card">
+      <h3>CSS för combat-rutan</h3>
+      <pre><code>.combat-panel {
+  background: rgba(30, 41, 59, 0.95);
+  border: 1px solid #334155;
+  border-radius: 22px;
+  padding: 24px;
+}
+
+.fighter {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.fighter-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+.hp-bar {
+  height: 14px;
+  background: #334155;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.hp-fill {
+  height: 100%;
+  width: 100%;
+  background: #22c55e;
+  transition: width 0.3s ease;
+}
+
+.hp-fill.enemy-hp {
+  background: #ef4444;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.action-btn {
+  border: none;
+  border-radius: 12px;
+  padding: 13px;
+  cursor: pointer;
+  font-weight: bold;
+  background: #38bdf8;
+  color: #020617;
+}
+
+.battle-log {
+  margin-top: 18px;
+  background: #020617;
+  border-radius: 14px;
+  padding: 16px;
+  min-height: 160px;
+  max-height: 240px;
+  overflow-y: auto;
+  color: #cbd5e1;
+  border: 1px solid #1e293b;
+}</code></pre>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="info-card">
+      <h3>JavaScript för hela combat-systemet</h3>
+      <pre><code>let player;
+let enemy;
+let gameOver;
+
+function createCharacters() {
+  player = {
+    name: "Hero",
+    hp: 100,
+    maxHp: 100,
+    attack: 22,
+    defense: 6,
+    potions: 3
+  };
+
+  enemy = {
+    name: "Goblin",
+    hp: 80,
+    maxHp: 80,
+    attack: 17,
+    defense: 3
+  };
+
+  gameOver = false;
+}
+
+function calculateDamage(attacker, defender) {
+  const randomBonus = Math.floor(Math.random() * 7);
+  const damage = attacker.attack - defender.defense + randomBonus;
+
+  return Math.max(1, damage);
+}
+
+function updateUI() {
+  playerName.textContent = `${player.name} | Potions: ${player.potions}`;
+  playerHpText.textContent = `${player.hp} / ${player.maxHp} HP`;
+  playerHpBar.style.width = `${(player.hp / player.maxHp) * 100}%`;
+
+  enemyName.textContent = enemy.name;
+  enemyHpText.textContent = `${enemy.hp} / ${enemy.maxHp} HP`;
+  enemyHpBar.style.width = `${(enemy.hp / enemy.maxHp) * 100}%`;
+
+  attackBtn.disabled = gameOver;
+  healBtn.disabled = gameOver || player.potions &lt;= 0;
+}
+
+function addLog(message) {
+  const p = document.createElement("p");
+  p.textContent = message;
+  battleLog.prepend(p);
+}
+
+function checkGameOver() {
+  if (enemy.hp &lt;= 0) {
+    enemy.hp = 0;
+    gameOver = true;
+    addLog("Du vann! Goblin är besegrad.");
+  }
+
+  if (player.hp &lt;= 0) {
+    player.hp = 0;
+    gameOver = true;
+    addLog("Du förlorade! Hero har 0 HP.");
+  }
+}
+
+function enemyTurn() {
+  if (gameOver) return;
+
+  const damage = calculateDamage(enemy, player);
+  player.hp -= damage;
+
+  addLog(`${enemy.name} attackerar och gör ${damage} damage.`);
+
+  checkGameOver();
+  updateUI();
+}
+
+function playerAttack() {
+  if (gameOver) return;
+
+  const damage = calculateDamage(player, enemy);
+  enemy.hp -= damage;
+
+  addLog(`${player.name} attackerar och gör ${damage} damage.`);
+
+  checkGameOver();
+  updateUI();
+
+  if (!gameOver) {
+    setTimeout(enemyTurn, 600);
+  }
+}
+
+function playerHeal() {
+  if (gameOver || player.potions &lt;= 0) return;
+
+  const healAmount = 28;
+  player.hp = Math.min(player.maxHp, player.hp + healAmount);
+  player.potions--;
+
+  addLog(`${player.name} använder en potion och healar ${healAmount} HP.`);
+
+  updateUI();
+  setTimeout(enemyTurn, 600);
+}
+
+function resetGame() {
+  createCharacters();
+  battleLog.innerHTML = "";
+  addLog("En Goblin dyker upp! Fighten börjar.");
+  updateUI();
+}
+
+attackBtn.addEventListener("click", playerAttack);
+healBtn.addEventListener("click", playerHeal);
+resetBtn.addEventListener("click", resetGame);
+
+resetGame();</code></pre>
+    </div>
+  </section>
+
+  <div class="next-links">
+    <a class="btn btn-secondary" href="demo.html">← Till slutdemo</a>
+    <a class="btn btn-primary" href="playground.html">Testa koden själv →</a>
+  </div>
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h2>RPG Combat Tutorial</h2>
+        <p>
+          En nybörjarvänlig tutorial för att bygga ett simpelt RPG combat system med HTML, CSS och JavaScript.
+        </p>
+      </div>
+
+      <div class="footer-column">
+        <h3>Tutorial</h3>
+        <a href="setup.html">Setup</a>
+        <a href="concepts.html">Kodbegrepp</a>
+        <a href="stats.html">Stats</a>
+        <a href="damage.html">Damage</a>
+        <a href="demo.html">Slutdemo</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>Projekt</h3>
+        <a href="full-code.html">All kod</a>
+        <a href="playground.html">Testa själv</a>
+        <a href="common-errors.html">Vanliga fel</a>
+        <a href="challenges.html">Challenges</a>
+        <a href="project-summary.html">Sammanfattning</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>Info</h3>
+        <a href="contact.html">Kontakt</a>
+        <a href="copyright.html">Copyright</a>
+        <a href="index.html">Startsidan</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 RPG Combat Tutorial. All rights reserved.</p>
+      <p>Skapat som ett utbildningsprojekt för att lära ut grundläggande webbutveckling och spel-logik.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

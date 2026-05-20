@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kontakt</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <a class="logo" href="index.html">RPG Combat Tutorial</a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Öppna meny">☰</button>
+
+    <nav class="nav-links" id="navLinks">
+      <div class="dropdown" id="tutorialDropdown">
+        <button class="dropdown-btn" id="dropdownBtn">Tutorials ▾</button>
+        <div class="dropdown-menu">
+          <a href="setup.html">0. Setup</a>
+          <a href="concepts.html">Kodbegrepp</a>
+          <a href="stats.html">1. Stats</a>
+          <a href="damage.html">2. Damage</a>
+          <a href="ui.html">3. UI-variabler</a>
+          <a href="update-ui.html">4. Update UI</a>
+          <a href="battle-log.html">5. Battle log</a>
+          <a href="game-over.html">6. Resultat</a>
+          <a href="turns.html">7. Turns</a>
+          <a href="demo.html">8. Slutdemo</a>
+          <a href="full-code.html">All kod</a>
+          <a href="playground.html">Testa själv</a>
+          <a href="common-errors.html">Vanliga fel</a>
+          <a href="challenges.html">Challenges</a>
+          <a href="project-summary.html">Sammanfattning</a>
+        </div>
+      </div>
+      <a href="demo.html">Combat demo</a>
+      <a href="playground.html">Testa själv</a>
+      <a href="contact.html">Kontakt</a>
+    </nav>
+  </header>
+
+  <main class="page-hero">
+    <h1>Kontakt</h1>
+    <p>
+      Har du frågor om RPG combat tutorialen, hittat en bugg eller vill föreslå en förbättring?
+      Skicka ett meddelande via formuläret.
+    </p>
+  </main>
+
+  <section class="section contact-layout">
+    <aside class="contact-info">
+      
+ <h2 style="margin-top: px;">Instruktioner</h2>
+      <ul>
+        <li>Namn måste vara minst 2 tecken.</li>
+        <li>Email måste ha giltigt format.</li>
+        <li>Ämne måste väljas.</li>
+        <li>Meddelande måste vara minst 10 tecken.</li>
+      </ul>
+    </aside>
+
+    <div class="contact-form-card">
+      <h2>Skicka meddelande</h2>
+      <p>Fyll i formuläret och klicka på Skicka.</p>
+
+      <form id="contactForm" action="https://formspree.io/f/xwvzvdaz" method="POST" novalidate>
+        <div class="form-group">
+          <label for="contactName">Namn</label>
+          <input type="text" id="contactName" name="name" placeholder="Ditt namn" />
+          <small class="form-error" id="nameError"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="contactEmail">Email</label>
+          <input type="email" id="contactEmail" name="email" placeholder="namn@example.com" />
+          <small class="form-error" id="emailError"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="contactSubject">Ämne</label>
+          <select id="contactSubject" name="subject">
+            <option value="">Välj ämne</option>
+            <option value="Fråga">Fråga</option>
+            <option value="Buggrapport">Buggrapport</option>
+            <option value="Förslag">Förslag</option>
+            <option value="Annat">Annat</option>
+          </select>
+          <small class="form-error" id="subjectError"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="contactMessage">Meddelande</label>
+          <textarea id="contactMessage" name="message" placeholder="Skriv ditt meddelande här..."></textarea>
+          <small class="form-error" id="messageError"></small>
+        </div>
+
+        <div class="contact-actions">
+          <button class="btn btn-primary" type="submit">Skicka</button>
+          <button class="btn btn-secondary" type="reset" id="clearFormBtn">Rensa formulär</button>
+        </div>
+
+        <div class="form-message" id="formMessage"></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="saved-messages-card">
+      <h2>Sparade meddelanden</h2>
+      <p>
+        Här visas en lokal kopia av meddelanden som skickats från formuläret i den här webbläsaren.
+      </p>
+
+      <div class="contact-actions" style="margin-top: 16px;">
+        <button class="btn btn-secondary" id="clearMessagesBtn">Rensa sparade meddelanden</button>
+      </div>
+
+      <div class="message-list" id="messageList"></div>
+    </div>
+  </section>
+  <div class="next-links">
+    <a class="btn btn-secondary" href="index.html">← Startsidan</a>
+  </div>
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h2>RPG Combat Tutorial</h2>
+        <p>
+          En nybörjarvänlig tutorial för att bygga ett simpelt RPG combat system med HTML, CSS och JavaScript.
+        </p>
+      </div>
+
+      <div class="footer-column">
+        <h3>Tutorial</h3>
+        <a href="setup.html">Setup</a>
+        <a href="concepts.html">Kodbegrepp</a>
+        <a href="stats.html">Stats</a>
+        <a href="damage.html">Damage</a>
+        <a href="demo.html">Slutdemo</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>Projekt</h3>
+        <a href="full-code.html">All kod</a>
+        <a href="playground.html">Testa själv</a>
+        <a href="common-errors.html">Vanliga fel</a>
+        <a href="challenges.html">Challenges</a>
+        <a href="project-summary.html">Sammanfattning</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>Info</h3>
+        <a href="contact.html">Kontakt</a>
+        <a href="copyright.html">Copyright</a>
+        <a href="index.html">Startsidan</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 RPG Combat Tutorial. All rights reserved.</p>
+      <p>Skapat som ett utbildningsprojekt för att lära ut grundläggande webbutveckling och spel-logik.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
